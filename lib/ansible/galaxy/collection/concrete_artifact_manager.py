@@ -407,13 +407,15 @@ def _extract_collection_from_git(repo_url, coll_ver, b_path):
 
     # Perform a shallow clone if simply cloning HEAD
     if version == 'HEAD':
-        git_clone_cmd = [git_executable, 'clone', '--depth=1', git_url, to_text(b_checkout_path)]
+        git_clone_cmd = [git_executable, 'clone', '--depth=1']
     else:
-        git_clone_cmd = [git_executable, 'clone', git_url, to_text(b_checkout_path)]
+        git_clone_cmd = [git_executable, 'clone']
     # FIXME: '--branch', version
 
     if context.CLIARGS['ignore_certs'] or C.GALAXY_IGNORE_CERTS:
         git_clone_cmd.extend(['-c', 'http.sslVerify=false'])
+
+    git_clone_cmd.extend(['--', git_url, to_text(b_checkout_path)])
 
     try:
         subprocess.check_call(git_clone_cmd)
